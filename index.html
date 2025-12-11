@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Virgen de Guadalupe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================================= */
+        /* ESTILOS GENERALES Y LAYOUT       */
+        /* ========================================================= */
+        body {
+            background: #f4f0e8;
+            font-family: 'Montserrat', sans-serif;
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            perspective: 1500px; /* Crea el espacio 3D para la animación */
+            margin: 0;
+        }
+
+        /* ========================================================= */
+        /* ESTILOS DE LA PORTADA (LIBRO)    */
+        /* ========================================================= */
+        #cover-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 100;
+            background-color: #f4f0e8;
+            display: flex; /* Cambiado a flex para la animación */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 1s ease, visibility 1s; /* Animación de desvanecimiento */
+        }
+
+        #cover-container.hidden {
+            /* Se maneja con JS para mejor control de la animación */
+            pointer-events: none; /* Evita que el contenedor bloquee la interacción */
+        }
+
+        /* --- NUEVOS ESTILOS PARA EL LIBRO ABIERTO --- */
+        .book-pages {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px; /* Espacio entre las páginas */
+            max-width: 95vw;
+            max-height: 70vh;
+        }
+
+        .next-page-btn {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #9d261e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* --- ESTILOS PARA EL EFECTO DE VOLTEAR PÁGINA --- */
+        .book-page-left, .book-page-right {
+            max-height: 70vh;
+            max-width: 45vw;
+            object-fit: contain;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* ========================================================= */
+        /* ESTILOS DE LA INVITACIÓN         */
+        /* ========================================================= */
+        .card {
+            width: 95%;
+            max-width: 420px;
+            background: white;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            border: 2px solid #9d261e;
+            box-sizing: border-box;
+            opacity: 0; /* Inicialmente oculta */
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: opacity 0.8s 0.5s ease, transform 0.8s 0.5s ease, visibility 0.8s 0.5s ease; /* Aparece con un ligero retraso */
+        }
+
+        .card.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* --- Estilos de la Invitación (Copiados de tu código) --- */
+        .virgen {
+            width: 150px;
+            max-width: 35%;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .titulo {
+            color: #9d261e;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .fecha-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .fecha-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin: 0 12px;
+        }
+
+        .fecha-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            color: #9d261e;
+            font-weight: 700;
+        }
+
+        .info {
+            font-size: 15px;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        .footer {
+            margin-top: 18px;
+            font-family: 'Playfair Display', serif;
+            color: #9d261e;
+            font-size: 20px;
+        }
+
+        /* --- Media Queries para Responsividad --- */
+        @media (max-width: 768px) {
+            /* En pantallas pequeñas, las imágenes de portada se apilan */
+            .book-pages {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .book-page-left, .book-page-right {
+                max-width: 80vw;
+                max-height: 35vh;
+            }
+            .titulo { font-size: 16px; }
+            .fecha-num { font-size: 45px; }
+            .info { font-size: 13px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Portada del "Libro" -->
+    <div id="cover-container">
+        <div id="book-pages" class="book-pages">
+            <!-- Página Izquierda (se desvanece) -->
+            <img class="book-page-left" src="pag 2.jpg" alt="Virgen de Guadalupe">
+
+            <!-- Página Derecha -->
+            <img class="book-page-right" src="pag1.jpg" alt="Oración a la Virgen de Guadalupe">
+        </div>
+        <button id="next-page-btn" class="next-page-btn">Mostrar Invitación</button>
+    </div>
+
+    <!-- La invitación ahora está fuera de la portada -->
+    <div class="card">
+        <img class="virgen" src="imagen2.jpg" alt="Virgen de Guadalupe">
+        <div class="titulo">CON AMOR Y FE TE INVITAMOS A CELEBRAR <br> A NUESTRA VIRGEN DE GUADALUPE.</div>
+        <div class="fecha-box"><div class="fecha-num">11</div><div class="fecha-text">Diciembre</div></div>
+        <div class="info"><b>Lugar:</b><br>MISA CAPILLA DE LA COLONIA GUADALUPE</div>
+        <div class="info"><b>Misa</b><br>6:00 pm</div>
+        <div class="info"><b>PROCESION</b><br>7:00 pm</div>
+        <div class="info"><b>POSTERIOR MENTE SUS MAÑANITAS</b></div>
+        <div class="footer">¡Te Esperamos!</div>
+    </div>
+
+    <script>
+        // Seleccionamos los elementos necesarios
+        const coverContainer = document.getElementById('cover-container');
+        const nextPageBtn = document.getElementById('next-page-btn');
+        const card = document.querySelector('.card');
+
+        // Añadimos un evento al botón
+        nextPageBtn.addEventListener('click', () => {
+            // 1. Ocultamos la portada con una animación de desvanecimiento
+            coverContainer.classList.add('hidden');
+            coverContainer.style.opacity = '0';
+            coverContainer.style.visibility = 'hidden';
+            
+            // 2. Mostramos la invitación con su propia animación
+            card.classList.add('visible');
+        });
+    </script>
+</body>
+</html>
